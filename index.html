@@ -1,253 +1,425 @@
 <!doctype html>
 <html lang="ko">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="조건녕의 자기소개와 앱 개발, 축구부, 정보보안에 관한 경험">
-  <meta name="theme-color" content="#f5f8fe">
-  <link rel="icon" href="data:,">
-  <title>안녕하세요, 조건녕입니다</title>
-  <style>
-    :root {
-      color-scheme: light;
-      --navy: #101f3f;
-      --ink: #13254a;
-      --body: #394d6f;
-      --blue: #174ec5;
-      --page: #f5f8fe;
-      --card: #fff;
-      --soft: #eaf1ff;
-      --line: #d6e0f2;
-      --hero-bg: #edf3ff;
-      --hero-glow: #d9e7ff;
-      --shadow: 0 12px 32px #13346e0b;
-    }
-    :root[data-theme="dark"] {
-      color-scheme: dark;
-      --navy: #e8efff;
-      --ink: #edf2ff;
-      --body: #bac9e4;
-      --blue: #a3c3ff;
-      --page: #0b1426;
-      --card: #111e34;
-      --soft: #1b2d4c;
-      --line: #314666;
-      --hero-bg: #142342;
-      --hero-glow: #1c345c;
-      --shadow: 0 12px 32px #0003;
-    }
-    * { box-sizing: border-box; }
-    html { scroll-padding-top: 82px; }
-    body {
-      margin: 0;
-      background: var(--page);
-      color: var(--ink);
-      font-family: "Malgun Gothic", "Apple SD Gothic Neo", system-ui, sans-serif;
-      line-height: 1.55;
-      word-break: keep-all;
-      overflow-wrap: anywhere;
-    }
-    .wrap { width: min(1160px, calc(100% - 64px)); margin-inline: auto; }
-    .top { position: sticky; inset-block-start: 0; z-index: 3; background: var(--card); border-bottom: 1px solid var(--line); }
-    .bar, nav { display: flex; align-items: center; }
-    .bar { min-height: 60px; justify-content: space-between; gap: 12px; }
-    .brand { color: var(--navy); font-size: .96rem; font-weight: 800; letter-spacing: -.035em; }
-    nav { gap: 4px; }
-    nav a, .theme-toggle { color: var(--blue); text-underline-offset: 4px; border-radius: 8px; font: inherit; font-size: .9rem; font-weight: 700; }
-    nav a { padding: 6px 9px; }
-    .theme-toggle { margin-left: 5px; padding: 6px 10px; border: 1px solid var(--line); background: var(--card); cursor: pointer; white-space: nowrap; }
-    .theme-toggle:hover, nav a:hover { background: var(--soft); }
-    :where(a, button, summary):focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
-    h1, h2, h3, p { margin: 0; }
-    .hero {
-      display: grid;
-      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) auto;
-      grid-template-areas: "intro team portrait";
-      align-items: center;
-      gap: 24px;
-      margin-block: 18px 21px;
-      padding: 20px 23px;
-      border: 1px solid var(--line);
-      border-radius: 19px;
-      background: radial-gradient(ellipse at 100% 25%, var(--hero-glow), transparent 63%), var(--hero-bg);
-    }
-    .hero-copy { grid-area: intro; }
-    .portrait {
-      grid-area: portrait;
-      display: block;
-      width: clamp(125px, 11vw, 150px);
-      height: auto;
-      aspect-ratio: 3 / 4;
-      object-fit: cover;
-      border: 4px solid var(--card);
-      border-radius: 13px;
-      background: var(--card);
-      box-shadow: var(--shadow);
-    }
-    h1 { color: var(--navy); font-size: clamp(1.9rem, 3.15vw, 3rem); line-height: 1.13; letter-spacing: -.08em; }
-    .lead { margin-top: 10px; max-width: 35em; color: var(--body); font-size: .96rem; }
-    .github {
-      display: inline-block;
-      margin-top: 12px;
-      padding: 6px 11px;
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      color: var(--blue);
-      font-size: .9rem;
-      font-weight: 800;
-      text-underline-offset: 3px;
-    }
-    .github:hover { background: var(--soft); }
-    .note { grid-area: team; padding: 13px 14px; border: 1px solid var(--line); border-radius: 11px; background: var(--card); }
-    .note h2 { color: var(--blue); font-size: .92rem; margin-bottom: 5px; }
-    .note p { color: var(--body); font-size: .91rem; }
-    .section-heading { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 3px 16px; margin-bottom: 10px; }
-    .section-heading h2 { font-size: 1.55rem; letter-spacing: -.055em; }
-    .section-heading p { color: var(--body); font-size: .9rem; }
-    .activities { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 13px; align-items: start; }
-    article { padding: 13px 15px 8px; background: var(--card); border: 1px solid var(--line); border-top: 3px solid var(--blue); border-radius: 12px; box-shadow: var(--shadow); }
-    article h3 { font-size: 1.1rem; line-height: 1.3; letter-spacing: -.045em; }
-    dl { margin: 8px 0 9px; }
-    dl > div { display: grid; grid-template-columns: 2.1rem minmax(0, 1fr); gap: 6px; margin-block: 5px; align-items: baseline; }
-    dt { font-size: .85rem; color: var(--blue); font-weight: 800; }
-    dd { margin: 0; color: var(--body); line-height: 1.42; font-size: .94rem; }
-    details { border-top: 1px solid var(--line); }
-    summary { display: flex; gap: 8px; align-items: center; justify-content: space-between; min-height: 38px; color: var(--blue); font-size: .89rem; font-weight: 800; cursor: pointer; list-style: none; }
-    summary::-webkit-details-marker { display: none; }
-    summary::after { content: ""; flex: 0 0 7px; height: 7px; margin: -4px 4px 0 0; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); }
-    details[open] summary::after { margin-top: 4px; transform: rotate(225deg); }
-    .evidence { margin: 0 0 5px; padding: 7px 9px; border-radius: 7px; background: var(--soft); font-size: .9rem; }
-    footer { margin-top: 17px; padding-block: 10px 18px; border-top: 1px solid var(--line); font-size: .84rem; color: var(--body); }
-    @media (max-width: 900px) {
-      .wrap { width: min(42rem, calc(100% - 32px)); }
-      .hero { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "intro portrait" "team team"; gap: 13px; padding: 15px; }
-      .portrait { width: clamp(86px, 22vw, 118px); }
-      h1 { font-size: clamp(1.45rem, 5.2vw, 2.35rem); }
-      .activities { grid-template-columns: 1fr; }
-    }
-    @media (max-width: 420px) {
-      .bar { gap: 5px; }
-      .brand { max-width: 8rem; font-size: .86rem; }
-      nav a, .theme-toggle { padding-inline: 5px; font-size: .81rem; }
-      .theme-toggle { margin-left: 0; }
-    }
-    @media (prefers-reduced-motion: no-preference) {
-      .reveal { animation: card-enter 320ms ease-out both; }
-      @keyframes card-enter { from { opacity: .65; transform: translateY(9px); } }
-    }
-  </style>
-</head>
-<body>
-  <header class="top">
-    <div class="wrap bar">
-      <span class="brand">조건녕의 포트폴리오</span>
-      <nav aria-label="페이지 메뉴">
-        <a href="#intro">소개</a>
-        <a href="#activities">활동</a>
-        <button class="theme-toggle" type="button" aria-pressed="false" hidden>다크 모드</button>
-      </nav>
-    </div>
-  </header>
-
-  <main class="wrap">
-    <section class="hero" id="intro" aria-labelledby="intro-title">
-      <img class="portrait" src="data:image/jpeg;base64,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" width="360" height="480" alt="조건녕의 프로필 사진">
-      <div class="hero-copy">
-        <h1 id="intro-title">안녕하세요, 조건녕입니다</h1>
-        <p class="lead">저는 앱 개발에 관심이 있는 학생입니다. 함께 공부할 분들에게 어린 시절 축구부에서 배운 협업과 지금 제가 관심을 두고 있는 일을 소개합니다.</p>
-        <a class="github" href="https://github.com/kon1911/kon1911.github.io">GitHub 소스 보기</a>
-      </div>
-      <aside class="note" aria-labelledby="work-title">
-        <h2 id="work-title">함께 일하고 싶은 방식</h2>
-        <p>축구부에서 선수들 사이에 언쟁이 생기면 제가 먼저 나서서 중재하곤 했습니다. 앞으로도 팀원들 사이에 의견이 갈릴 때 먼저 대화를 시작하는 사람이 되고 싶습니다.</p>
-      </aside>
-    </section>
-
-    <section id="activities" aria-labelledby="activities-title">
-      <div class="section-heading">
-        <h2 id="activities-title">세 가지 경험으로 보는 나</h2>
-        <p>각 활동 아래에서 근거를 펼쳐 볼 수 있습니다.</p>
-      </div>
-
-      <div class="activities">
-        <article>
-          <h3>함께 일하는 방식을 중요하게 생각합니다</h3>
-          <dl>
-            <div><dt>상황</dt><dd>IT 회사에서 하고 싶은 일과 일하는 방식을 발표해야 했습니다.</dd></div>
-            <div><dt>행동</dt><dd>관심 직무를 앱 개발로 정하고, 협업에 대한 생각을 직접 썼습니다.</dd></div>
-            <div><dt>결과</dt><dd>앱 개발과 협업을 중심으로 짧은 발표 초안을 정리했습니다.</dd></div>
-          </dl>
-          <details open>
-            <summary>근거 · 발표 초안</summary>
-            <p class="evidence">“팀원들과 소통과 협업을 통해 서로의 의견을 공유하고 문제가 발생했을 때 함께 해결 방법을 찾아 더 좋은 결과를 만들어 내고 싶습니다.”</p>
-          </details>
-        </article>
-
-        <article>
-          <h3>팀이 지고 있을 때 먼저 말을 건넸습니다</h3>
-          <dl>
-            <div><dt>상황</dt><dd>어릴 때 축구부 경기에서 전반을 0대2로 마쳤습니다. 하프타임에 팀 분위기가 가라앉아 있었습니다.</dd></div>
-            <div><dt>행동</dt><dd>팀원들에게 아직 할 수 있다고, 져도 괜찮으니 후회가 남지 않게 끝까지 뛰어 보자고 말했습니다.</dd></div>
-            <div><dt>결과</dt><dd>우리 팀은 3대2로 역전승을 거뒀고, 저는 그 경기 MVP로 뽑혔습니다.</dd></div>
-          </dl>
-          <details>
-            <summary>근거 · 기억에 남은 경기</summary>
-            <p class="evidence">제가 기억하는 그날의 기록은 전반 0대2, 최종 3대2입니다. 경기 후에는 제가 MVP를 받았습니다.</p>
-          </details>
-        </article>
-
-        <article>
-          <h3>배운 내용에 제 생각을 더합니다</h3>
-          <dl>
-            <div><dt>상황</dt><dd>AI를 어떻게 보는지와 정보보안에 어떤 영향을 주는지 써야 했습니다.</dd></div>
-            <div><dt>행동</dt><dd>AI의 편리함과 오류 가능성을 생각하고, 보안에 미치는 영향도 함께 살폈습니다.</dd></div>
-            <div><dt>결과</dt><dd>AI의 역할과 사용자의 태도에 대한 답변을 두 문항으로 작성했습니다.</dd></div>
-          </dl>
-          <details>
-            <summary>근거 · 과제 답변</summary>
-            <p class="evidence">“AI는 그저 인간을 위한 도구라고 생각합니다.” AI도 오류가 있으므로 너무 믿고 의지하는 건 위험하다고 적었습니다.</p>
-          </details>
-        </article>
-      </div>
-    </section>
-    <footer>앱 개발 · 축구부 · 정보보안</footer>
-  </main>
-
-  <script>
-    const themeToggle = document.querySelector('.theme-toggle');
-    const systemTheme = matchMedia('(prefers-color-scheme: dark)');
-    let selectedTheme;
-    try { selectedTheme = localStorage.getItem('portfolio-theme'); } catch {}
-    if (selectedTheme !== 'dark' && selectedTheme !== 'light') selectedTheme = null;
-
-    function applyTheme() {
-      const dark = selectedTheme ? selectedTheme === 'dark' : systemTheme.matches;
-      document.documentElement.dataset.theme = dark ? 'dark' : 'light';
-      themeToggle.setAttribute('aria-pressed', String(dark));
-    }
-
-    themeToggle.addEventListener('click', () => {
-      selectedTheme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
-      try { localStorage.setItem('portfolio-theme', selectedTheme); } catch {}
-      applyTheme();
-    });
-    systemTheme.addEventListener('change', applyTheme);
-    applyTheme();
-    themeToggle.hidden = false;
-
-    if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      const observer = new IntersectionObserver(entries => {
-        for (const entry of entries) {
-          if (!entry.isIntersecting) continue;
-          entry.target.classList.add('reveal');
-          observer.unobserve(entry.target);
-        }
-      });
-      for (const card of document.querySelectorAll('article')) {
-        if (card.getBoundingClientRect().top >= window.innerHeight) observer.observe(card);
-      }
-    }
-  </script>
-</body>
+  <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="조건녕의 AI 기반 정보보안 성장 기록. 축구부에서 배운 협업, 웹 제작 경험, 정보보안 학습 계획을 소개합니다."><title>조건녕 · AI × Cybersecurity</title><link rel="icon" href="assets/icon.svg"><link rel="stylesheet" href="style.css"><script defer src="script.js"></script></head>
+  <body><a class="skip" href="#main">본문 바로가기</a>
+    <header>
+      <div class="bar"><a class="brand" href="#intro"><i><svg viewBox="0 0 32 36" fill="none" aria-hidden="true"><path d="M16 2 29 7v10c0 7-5 12-13 17C8 29 3 24 3 17V7z" stroke="currentColor" stroke-width="2"/><path d="m9 17 5 5 9-11" stroke="currentColor" stroke-width="2.5"/></svg></i> AI × Cybersecurity</a>
+        <nav aria-label="주 메뉴"><a href="#intro">소개</a><a href="#activities">경험</a><a href="#lab">대시보드</a><a href="#learning">로드맵</a><a href="#projects">프로젝트</a>
+        </nav><button id="theme" hidden aria-pressed="false">다크 모드</button></div>
+    </header>
+    <main id="main">
+      <section id="intro" class="hero">
+        <div class="intro">
+          <div class="profile"><img src="assets/portrait.jpg" alt="조건녕의 프로필 사진" width="56" height="64">
+            <div><strong>조건녕</strong><small>정보보안 교육생</small></div>
+          </div>
+          <p class="kicker">Aspiring AI Security Engineer</p>
+          <h1>공격을 이해하고,<br><em>AI로 분석하며,</em><br>기술로 안전을 지키다.</h1>
+          <p class="lead">비전공자로 시작해 공격과 방어의 원리를 배우고 있습니다.<br class="wide"> AI로 위협을 분석하는 정보보안 엔지니어를 꿈꿉니다.</p>
+          <div class="actions"><a class="primary" href="#activities">경험 살펴보기</a><a class="secondary" href="https://github.com/kon1911/kon1911.github.io">GitHub 소스</a></div>
+        </div>
+        <figure class="visual"><figcaption><span class="lightdot"></span> CYBER DEFENSE CENTER <span class="demo">DEMO</span></figcaption><img class="globe" src="assets/network.svg" alt="네트워크 지구본 중심에 놓인 보안 방패">
+          <div class="visualfoot"><span>NETWORK MODEL</span><span>AI · DEFENSE</span></div>
+        </figure>
+      </section>
+      <div class="proof"><span class="kicker">Build record</span><strong>자기소개 웹사이트 제작 · 배포</strong><span><a href="https://kon1911.github.io/">공개 결과물</a> <span aria-hidden="true">/</span> <a href="https://github.com/kon1911/kon1911.github.io">소스 코드</a></span></div>
+      <section id="activities">
+        <div class="section-head"><span class="kicker">My experience</span>
+          <h2>경험으로 보는 나</h2>
+        </div>
+        <div class="grid three">
+          <article class="card experience"><span class="kicker">Field notes</span>
+            <h3>하프타임에 먼저 건넨 말</h3>
+            <dl>
+              <div>
+                <dt>상황</dt>
+                <dd>축구부 경기 전반을 0대 2로 마치자 팀 분위기가 가라앉았습니다.</dd>
+              </div>
+              <div>
+                <dt>행동</dt>
+                <dd>아직 할 수 있다고, 져도 후회가 남지 않게 끝까지 뛰자고 팀원들에게 말했습니다.</dd>
+              </div>
+              <div>
+                <dt>결과</dt>
+                <dd>팀은 3대 2로 역전승했고 저는 경기 MVP로 선정됐습니다.</dd>
+              </div>
+            </dl>
+            <p class="skills">협업 · 책임감 · 끈기 · 문제 해결</p>
+            <aside><b>근거 요약</b>
+              <p>본인 회고 · 전반 0–2, 최종 3–2</p>
+            </aside>
+            <details><summary aria-controls="evidence-0">상세 근거 보기</summary>
+              <div id="evidence-0">
+                <p>축구부 시절 선수들 사이에 언쟁이 생기면 먼저 대화를 시작해 중재하곤 했습니다. 경기 결과와 MVP 선정은 제가 기억하는 경험입니다.</p>
+              </div>
+            </details>
+          </article>
+          <article class="card experience"><span class="kicker">Build notes</span>
+            <h3>처음 만든 공개 웹사이트</h3>
+            <dl>
+              <div>
+                <dt>상황</dt>
+                <dd>IT 배경지식 없이 교육과정에 참여해 자기소개 사이트를 만드는 과제를 받았습니다.</dd>
+              </div>
+              <div>
+                <dt>행동</dt>
+                <dd>AI와 기획을 구체화하고 프로필 사진을 등록한 뒤 GitHub로 소스를 관리하고 배포했습니다.</dd>
+              </div>
+              <div>
+                <dt>결과</dt>
+                <dd>다른 사람이 열어 볼 수 있는 웹사이트와 소스 코드를 마련했습니다.</dd>
+              </div>
+            </dl>
+            <p class="skills">학습 의지 · 도전 · 문제 해결</p>
+            <aside><b>근거 요약</b>
+              <p><a href="https://kon1911.github.io/">공개 웹사이트</a> · <a href="https://github.com/kon1911/kon1911.github.io">GitHub 소스</a></p>
+            </aside>
+            <details><summary aria-controls="evidence-1">상세 근거 보기</summary>
+              <div id="evidence-1">
+                <p>기존 공개 사이트와 저장소에서 같은 자기소개 페이지의 실행 결과와 구현을 각각 확인할 수 있습니다.</p>
+              </div>
+            </details>
+          </article>
+          <article class="card experience"><span class="kicker">Study notes</span>
+            <h3>AI의 답을 어디까지 믿을까</h3>
+            <dl>
+              <div>
+                <dt>상황</dt>
+                <dd>AI의 의미와 정보보안에 미치는 영향을 묻는 두 문항을 받았습니다.</dd>
+              </div>
+              <div>
+                <dt>행동</dt>
+                <dd>AI의 편리함과 오류 가능성, 보안에 미치는 긍정적·부정적 영향을 함께 살폈습니다.</dd>
+              </div>
+              <div>
+                <dt>결과</dt>
+                <dd>AI의 판단을 검토하는 사용자의 책임을 두 개의 과제 답변으로 정리했습니다.</dd>
+              </div>
+            </dl>
+            <p class="skills">비판적 사고 · 보안 의식 · 책임감</p>
+            <aside><b>근거 요약</b>
+              <p>과제 원문 발췌 · “AI는 그저 인간을 위한 도구라고 생각합니다.”</p>
+            </aside>
+            <details><summary aria-controls="evidence-2">상세 근거 보기</summary>
+              <div id="evidence-2">
+                <p>“AI는 그저 인간을 위한 도구라고 생각합니다. AI가 물론 인간의 삶에 많은 도움을 주기도 하지만 AI도 오류가 적지 않은 만큼 너무 AI를 믿고 의지하는 것은 위험하다고 생각합니다.”</p>
+                <p>“AI가 발전할수록 정보보안에서 긍정적인 영향도 부정적인 영향도 있는 만큼 사용자가 올바른 자세로 AI에 접근해야 할 것 같습니다.”</p>
+              </div>
+            </details>
+          </article>
+        </div>
+      </section>
+      <section id="about">
+        <div class="section-head"><span class="kicker">About me</span>
+          <h2>정보보안을 선택한 이유</h2>
+        </div>
+        <div class="grid two">
+          <article class="card"><span class="kicker">My motivation</span>
+            <h3>새로운 분야에 대한 도전</h3>
+            <p>저는 비전공자로서 IT 분야에 대한 배경지식 없이 정보보안 교육과정에 참여하게 되었습니다.</p>
+            <p>처음 접하는 분야인 만큼 수업 내용을 이해하기 어렵고 힘든 순간도 있지만, 새로운 기술을 하나씩 알아가는 과정에서 흥미를 느끼고 있습니다.</p>
+            <p>특히 AI를 활용한 정보보안 분야를 접하면서 기술을 배우는 것에 대한 재미를 느꼈고, 앞으로도 지속적으로 관심을 가지고 공부할 수 있는 분야라는 생각이 들었습니다.</p>
+            <p>아직은 부족한 부분이 많지만, 꾸준한 학습을 통해 해킹과 정보보안의 원리를 이해하고 AI 기술까지 활용할 수 있는 정보보안 엔지니어로 성장하고 싶습니다.</p>
+          </article>
+          <article class="card"><span class="kicker">Aspiring AI Security Engineer</span>
+            <h3>함께 일하고 싶은 방식</h3>
+            <p>저는 해킹과 정보보안을 기반으로 AI 기술을 활용하여 다양한 보안 위협을 분석하고 대응할 수 있는 정보보안 전문가로 성장하고 싶습니다.</p>
+            <p>비전공자로서 아직 전문적인 지식과 실무 경험은 부족하지만, 지속적인 학습을 통해 공격과 방어의 원리를 이해하고 AI를 활용한 위협 탐지 및 보안 자동화 역량을 갖추는 것이 목표입니다.</p>
+            <p>또한 책임감을 가장 중요하게 생각하며, 팀원들과의 소통과 협업을 통해 문제가 발생했을 때 함께 해결 방법을 찾아 더 안전하고 신뢰할 수 있는 IT 환경을 만드는 데 기여하고 싶습니다.</p>
+          </article>
+        </div>
+      </section>
+      <section class="value">
+        <div><span class="kicker">My core value</span>
+          <h2>책임감</h2>
+          <p class="statement">완벽한 사람이 되기보다,<br>자신이 선택한 길에 책임지는<br>사람이 되고 싶습니다.</p>
+        </div>
+        <div>
+          <p>제가 가장 중요하게 생각하는 가치관은 책임감입니다.</p>
+          <p>다른 사람과의 약속뿐만 아니라 자신과의 약속도 소중하게 생각하며, 스스로 한 말과 결정에 책임을 지고 이를 실천하기 위해 노력하는 자세가 중요하다고 생각합니다.</p>
+          <p>축구를 그만둔 이후 앞으로 무엇을 해야 할지 방향을 잡지 못하고 방황했던 시간이 있었습니다. 그 과정에서 스스로 했던 약속조차 지키지 못하는 제 모습에 실망하기도 했습니다.</p>
+          <p>이러한 경험을 통해 책임감은 단순히 맡은 일을 끝까지 수행하는 것뿐만 아니라, 자신이 내린 결정과 약속을 지키기 위해 꾸준히 노력하는 자세라는 것을 깨달았습니다.</p>
+          <p>앞으로는 완벽하지 않더라도 제가 선택한 길에 책임을 지고, 스스로와의 약속을 하나씩 지켜 나가는 사람이 되고 싶습니다.</p>
+        </div>
+        <dl class="values">
+          <div>
+            <dt>소통</dt>
+            <dd>서로의 생각과 의견을 공유하는 자세</dd>
+          </div>
+          <div>
+            <dt>협업</dt>
+            <dd>공동의 목표를 위해 함께 노력하는 자세</dd>
+          </div>
+          <div>
+            <dt>끈기</dt>
+            <dd>어려운 상황에서도 쉽게 포기하지 않는 자세</dd>
+          </div>
+          <div>
+            <dt>성장</dt>
+            <dd>부족한 부분을 인정하고 지속적으로 발전하는 자세</dd>
+          </div>
+          <div>
+            <dt>윤리의식</dt>
+            <dd>기술을 올바른 목적과 방법으로 활용하는 자세</dd>
+          </div>
+          <div>
+            <dt>비판적 사고</dt>
+            <dd>AI의 결과를 무조건 신뢰하지 않고 검토하는 자세</dd>
+          </div>
+        </dl>
+      </section>
+      <section>
+        <div class="section-head"><span class="kicker">My journey</span>
+          <h2>축구장에서 정보보안까지</h2>
+        </div>
+        <ol class="timeline">
+          <li><span class="kicker">STEP 01</span>
+            <h3>축구부 활동</h3>
+            <p>팀원들과 공동의 목표를 추구하며 협업과 끈기의 중요성을 경험하였다.</p>
+          </li>
+          <li><span class="kicker">STEP 02</span>
+            <h3>진로 탐색</h3>
+            <p>축구를 그만둔 이후 새로운 진로를 고민하며 자신과의 약속과 책임감의 중요성을 깨닫게 되었다.</p>
+          </li>
+          <li><span class="kicker">STEP 03</span>
+            <h3>새로운 도전</h3>
+            <p>비전공자로서 정보보안 교육과정에 참여하며 새로운 기술과 환경을 경험하고 있다.</p>
+          </li>
+          <li><span class="kicker">STEP 04</span>
+            <h3>관심 분야 발견</h3>
+            <p>AI를 활용한 정보보안 분야에서 흥미를 느끼고 지속적인 학습과 성장 목표를 설정하였다.</p>
+          </li>
+          <li><span class="kicker">STEP 05</span>
+            <h3>미래의 목표</h3>
+            <p>해킹과 AI 기술을 활용하여 보안 위협을 분석하고 대응할 수 있는 정보보안 엔지니어로 성장하고자 한다.</p>
+          </li>
+        </ol>
+      </section>
+      <section>
+        <div class="section-head"><span class="kicker">Security interests</span>
+          <h2>앞으로 탐구할 보안 분야</h2>
+        </div>
+        <p>현재 관심을 두고 있거나 앞으로 학습하고 싶은 주제입니다.</p>
+        <dl class="interests">
+          <div>
+            <dt>Ethical Hacking</dt>
+            <dd>허가된 환경에서 공격과 방어의 원리 이해</dd>
+          </div>
+          <div>
+            <dt>Vulnerability Assessment</dt>
+            <dd>취약점 분석 및 개선 방안 학습</dd>
+          </div>
+          <div>
+            <dt>System Security</dt>
+            <dd>운영체제 및 서버 보안</dd>
+          </div>
+          <div>
+            <dt>Network Security</dt>
+            <dd>네트워크 통신 분석 및 보호</dd>
+          </div>
+          <div>
+            <dt>Threat Detection</dt>
+            <dd>이상 행위 및 보안 위협 탐지</dd>
+          </div>
+          <div>
+            <dt>Security Monitoring</dt>
+            <dd>보안 로그 수집 및 분석</dd>
+          </div>
+          <div>
+            <dt>Security Automation</dt>
+            <dd>반복적인 보안 업무 자동화</dd>
+          </div>
+          <div>
+            <dt>Zero Trust</dt>
+            <dd>지속적인 검증과 최소 권한 기반 접근통제</dd>
+          </div>
+          <div>
+            <dt>Incident Response</dt>
+            <dd>보안 사고 분석 및 대응</dd>
+          </div>
+          <div>
+            <dt>AI Security</dt>
+            <dd>AI 기반 보안 분석 및 AI 시스템 자체의 보안</dd>
+          </div>
+        </dl>
+      </section>
+      <section class="philosophy"><span class="kicker">AI &amp; Security Philosophy</span>
+        <h2>AI가 돕고, 사람이 판단합니다.</h2>
+        <p>AI는 인간을 돕는 유용한 도구라고 생각합니다.</p>
+        <p>정보보안 분야에서도 AI를 활용하면 많은 양의 보안 데이터를 분석하고 이상 징후를 탐지하며 반복적인 업무를 자동화하는 데 도움을 받을 수 있습니다.</p>
+        <p>하지만 AI 역시 오류와 한계가 존재하며 잘못된 판단이나 악의적인 사용으로 새로운 보안 위협이 발생할 수 있다고 생각합니다.</p>
+        <p>따라서 AI를 무조건 신뢰하거나 의존하기보다는 결과를 검토하고 올바르게 활용하는 자세가 중요하다고 생각합니다.</p>
+        <p>AI는 판단을 돕는 도구이며 최종적인 판단과 책임은 사람이 가져야 한다고 생각합니다.</p>
+      </section>
+      <section id="lab">
+        <div class="section-head"><span class="kicker">Security dashboard · Simulation</span>
+          <h2>보안관제 시뮬레이션</h2>
+        </div>
+        <p>고정된 예시 데이터로 로그가 검토와 대응으로 이어지는 과정을 표현했습니다.</p>
+        <div class="grid three">
+          <article class="card"><span class="kicker">Security overview · Demo</span>
+            <h3>예시 환경 점수
+            </h3><strong class="score">84<small> / 100</small></strong>
+            <p>가상 환경의 상태 표시 예시</p>
+          </article>
+          <article class="card"><span class="kicker">Threat detection</span>
+            <h3>시간대별 탐지 이벤트
+            </h3><svg viewBox="0 0 350 100" role="img" aria-label="예시 탐지 이벤트 00시부터 5, 8, 6, 17, 12, 24, 16건"><path d="M0 30H350M0 60H350M0 90H350" fill="none" stroke="var(--line)"/><path d="M3 80 59 69 116 76 174 35 231 54 289 10 347 39V94H3Z" fill="var(--tint)"/><path d="M3 80 59 69 116 76 174 35 231 54 289 10 347 39" fill="none" stroke="var(--accent)" stroke-width="3"/></svg>
+            <div class="axis"><span>00시</span><span>12시</span><span>24시</span></div>
+          </article>
+          <article class="card"><span class="kicker">Security events</span>
+            <h3>예시 이벤트 로그</h3>
+            <ol class="events">
+              <li>09:10　로그 수집</li>
+              <li>09:12　인증 실패 패턴 감지</li>
+              <li>09:15　분석자 검토 요청</li>
+            </ol>
+          </article>
+        </div>
+        <div class="grid two second">
+          <article class="card"><span class="kicker">Network topology</span>
+            <h3>가상 네트워크 연결</h3>
+            <div class="flow"><b>단말</b><i></i><b>게이트웨이</b><i></i><b>로그 서버</b></div>
+          </article>
+          <article class="card"><span class="kicker">AI analysis preview</span>
+            <h3>분석과 대응 흐름</h3>
+            <p>반복된 인증 실패가 관찰되었습니다. 원본 로그와 정상적인 재시도 가능성을 함께 검토합니다.</p>
+            <p class="skills">자동화 흐름　수집 → 분류 → 사람의 검토 → 대응</p>
+          </article>
+        </div>
+      </section>
+      <section id="learning">
+        <div class="section-head"><span class="kicker">Tech stack & learning</span>
+          <h2>기술 학습 노트</h2>
+        </div>
+        <p>웹 제작에서 사용한 기술과 앞으로 공부할 주제를 구분했습니다.</p>
+        <div class="grid two">
+          <article class="card"><span class="glyph" aria-hidden="true">⌘</span>
+            <h3>IT Foundation</h3>
+            <ul class="tags">
+              <li>Linux <small>· 학습 예정</small></li>
+              <li>Network <small>· 학습 예정</small></li>
+              <li>Python <small>· 학습 예정</small></li>
+              <li>VMware <small>· 학습 예정</small></li>
+              <li>Docker <small>· 학습 예정</small></li>
+              <li>Git <small>· 사용 경험</small></li>
+              <li>GitHub <small>· 사용 경험</small></li>
+            </ul>
+          </article>
+          <article class="card"><span class="glyph" aria-hidden="true">◇</span>
+            <h3>Cybersecurity</h3>
+            <ul class="tags">
+              <li>Kali Linux <small>· 학습 예정</small></li>
+              <li>Rocky Linux <small>· 학습 예정</small></li>
+              <li>Ubuntu <small>· 학습 예정</small></li>
+              <li>Nmap <small>· 학습 예정</small></li>
+              <li>시스템 보안 <small>· 학습 예정</small></li>
+              <li>네트워크 보안 <small>· 학습 예정</small></li>
+              <li>모의해킹 <small>· 학습 예정</small></li>
+              <li>취약점 분석 <small>· 학습 예정</small></li>
+              <li>패킷 분석 <small>· 학습 예정</small></li>
+            </ul>
+          </article>
+          <article class="card"><span class="glyph" aria-hidden="true">◎</span>
+            <h3>Security Operations</h3>
+            <ul class="tags">
+              <li>Zero Trust <small>· 학습 예정</small></li>
+              <li>Cloudflare Zero Trust <small>· 학습 예정</small></li>
+              <li>Wazuh <small>· 학습 예정</small></li>
+              <li>Shuffle <small>· 학습 예정</small></li>
+              <li>Filebeat <small>· 학습 예정</small></li>
+              <li>Snort <small>· 학습 예정</small></li>
+              <li>Suricata <small>· 학습 예정</small></li>
+              <li>SIEM <small>· 학습 예정</small></li>
+              <li>SOAR <small>· 학습 예정</small></li>
+            </ul>
+          </article>
+          <article class="card"><span class="glyph" aria-hidden="true">✧</span>
+            <h3>AI & Automation</h3>
+            <ul class="tags">
+              <li>AI Agent <small>· 학습 예정</small></li>
+              <li>AI 기반 로그 분석 <small>· 학습 예정</small></li>
+              <li>AI 기반 위협 탐지 <small>· 학습 예정</small></li>
+              <li>Python 보안 자동화 <small>· 학습 예정</small></li>
+              <li>AI 기반 보안 사고 분석 <small>· 학습 예정</small></li>
+              <li>보안 대응 자동화 <small>· 학습 예정</small></li>
+              <li>AI 분석 결과 검증 <small>· 학습 예정</small></li>
+            </ul>
+          </article>
+        </div>
+      </section>
+      <section>
+        <div class="section-head"><span class="kicker">Growth roadmap</span>
+          <h2>정보보안 엔지니어를 향한 다섯 단계</h2>
+        </div>
+        <p>앞으로의 학습 계획</p>
+        <ol class="timeline">
+          <li><span class="kicker">LEVEL 01</span>
+            <h3>IT Foundation</h3>
+            <p>Linux, Network, Python, Docker 등 IT 기초 역량 학습</p>
+          </li>
+          <li><span class="kicker">LEVEL 02</span>
+            <h3>Ethical Hacking</h3>
+            <p>모의해킹, 취약점 분석, 시스템 보안 및 공격·방어 원리 학습</p>
+          </li>
+          <li><span class="kicker">LEVEL 03</span>
+            <h3>Cyber Defense</h3>
+            <p>Zero Trust, Wazuh, Shuffle, SIEM, SOAR 기반 보안 시스템 구축 학습</p>
+          </li>
+          <li><span class="kicker">LEVEL 04</span>
+            <h3>AI Security</h3>
+            <p>AI 기반 위협 탐지, 로그 분석, AI Agent 및 보안 자동화 학습</p>
+          </li>
+          <li><span class="kicker">LEVEL 05</span>
+            <h3>Integrated Security Project</h3>
+            <p>AI와 정보보안 기술을 결합한 통합 보안 프로젝트 구축</p>
+          </li>
+        </ol>
+        <p class="goal">최종 목표　AI 기반 정보보안 엔지니어</p>
+      </section>
+      <section id="projects">
+        <div class="section-head"><span class="kicker">Security projects</span>
+          <h2>프로젝트 기록</h2>
+        </div>
+        <div class="grid three">
+          <article class="card project">
+            <div class="axis"><span class="kicker">T01</span><span class="status">기존판 공개 · V3.0 개선</span></div>
+            <h3>AI × Cybersecurity Personal Portfolio</h3>
+            <p>자기소개와 학습 계획을 담은 이 웹사이트입니다.
+            </p><a href="https://github.com/kon1911/kon1911.github.io">저장소 보기</a></article>
+          <article class="card project">
+            <div class="axis"><span class="kicker">T02</span><span class="status">저장소 공개</span></div>
+            <h3>SECURITY PENALTY 2.0</h3>
+            <p>정보보안 문제를 풀며 축구 페널티킥에 도전하는 학습 게임입니다.
+            </p><a href="https://github.com/kon1911/security-penalties-game">저장소 보기</a></article>
+          <article class="card project">
+            <div class="axis"><span class="kicker">LAB</span><span class="status">학습 예정</span></div>
+            <h3>Zero Trust Security Lab</h3>
+            <p>지속적인 검증과 최소 권한을 적용하는 접근통제 환경 구축</p>
+          </article>
+          <article class="card project">
+            <div class="axis"><span class="kicker">LAB</span><span class="status">학습 예정</span></div>
+            <h3>Wazuh Security Monitoring</h3>
+            <p>보안 로그 수집과 탐지 규칙 학습</p>
+          </article>
+          <article class="card project">
+            <div class="axis"><span class="kicker">LAB</span><span class="status">학습 예정</span></div>
+            <h3>Shuffle Security Automation</h3>
+            <p>SOAR 기반의 보안 대응 흐름 설계</p>
+          </article>
+          <article class="card project">
+            <div class="axis"><span class="kicker">LAB</span><span class="status">학습 예정</span></div>
+            <h3>AI Threat Analysis</h3>
+            <p>AI 기반 위협 분석 및 보안 자동화</p>
+          </article>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div><strong>조건녕 · AI × Cybersecurity</strong>
+        <p>학원 강사, 동료 교육생과 채용 담당자에게 실제 경험과 가치관을 바탕으로 책임 있게 성장하는 과정을 소개합니다.</p>
+        <p>공개 범위　이름·프로필 사진, 활동 경험, 학습 목표, 프로젝트<br>비공개 범위　전화번호, 거주지, 생년월일, 개인 이메일, 인증정보
+        </p><small>T01 Personal Portfolio　/　V3.0</small>　<a href="https://github.com/kon1911/kon1911.github.io">GitHub</a></div>
+    </footer>
+  </body>
 </html>
