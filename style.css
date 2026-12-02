@@ -114,3 +114,29 @@ footer p {margin:8px 0}
  @keyframes pulse {50%{box-shadow:0 0 10px #89e6f8}}
  .revealed {animation:appear .35s ease-out}
 }
+/* Portrait, introduction and network illustration share the reference banner. */
+main>.hero {position:relative;isolation:isolate;overflow:hidden;grid-template-columns:minmax(145px,20%) 1fr 28%;gap:2.5%;margin:22px 0 14px;padding:12px;border:1px solid var(--line);border-radius:17px;background:linear-gradient(105deg,var(--card) 40%,var(--tint));box-shadow:var(--shadow)}
+.portrait-panel {position:relative;height:208px;border-radius:11px;overflow:hidden;background:var(--tint)}
+.portrait-panel img {width:100%;height:100%;object-fit:cover;object-position:center 20%}
+.portrait-panel figcaption {position:absolute;inset:auto 0 0;padding:7px 12px;background:#12253bea;color:white;font-family:inherit;font-size:.88rem;font-weight:600;line-height:1.5;letter-spacing:0}
+.hero h1 {font-size:clamp(1.6rem,2.35vw,2.6rem);margin:8px 0}
+.intro .lead {padding-left:12px;border-left:3px solid var(--cyan)}
+.intro small {display:inline-block;color:var(--cyan);margin-top:9px}
+.hero-art {align-self:stretch;background:center / cover no-repeat url(assets/hero-light.webp);border-radius:10px}
+[data-theme=dark] .hero-art {background-image:url(assets/hero-dark.webp)}
+.proof.overview {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:stretch;gap:12px;padding:0;border:0;background:none}
+.overview article {padding:15px 18px;border:1px solid var(--line);background:linear-gradient(130deg,var(--card) 55%,var(--tint));border-radius:12px;box-shadow:var(--shadow)}
+.overview h2 {font-size:1.2rem;margin:5px 0}
+.overview a {font-size:.9rem;font-weight:650}
+#lab {margin:20px 0 32px;padding:20px;border:1px solid var(--line);border-radius:15px;background:var(--card)}
+#lab h2 {font-size:1.45rem}
+#lab .section-head {margin-bottom:12px}
+#lab .card {padding:16px;background:var(--bg)}
+#lab .lightdot {display:inline-block;margin-left:8px;background:var(--cyan)}
+.score {display:grid;place-content:center;grid-auto-flow:column;align-items:baseline;width:112px;height:112px;border:8px solid var(--accent);border-right-color:var(--cyan);border-radius:50%;font-size:2.25rem}
+.score small {font-size:.8rem}
+.map-art {height:120px;background:center / contain no-repeat url(assets/map-light.webp)}
+[data-theme=dark] .map-art {background-image:url(assets/map-dark.webp)}
+@media(max-width:900px){.proof.overview{grid-template-columns:repeat(2,minmax(0,1fr))}.portrait-panel{height:185px}}
+@media(max-width:700px){main>.hero{grid-template-columns:90px 1fr;gap:12px;padding:12px}.portrait-panel{height:125px}.portrait-panel figcaption{font-size:.72rem;padding:4px}.hero h1{font-size:1.35rem}.hero h1 br{display:none}.hero-art{grid-column:1/-1;height:110px;background-size:contain;background-color:var(--tint)}.overview article{padding:12px}.overview h2{font-size:1.05rem}#lab{padding:12px}}
+@media(max-width:380px){.proof.overview{grid-template-columns:1fr}.hero .intro small{font-size:.76rem}}
